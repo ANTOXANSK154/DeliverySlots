@@ -1,10 +1,14 @@
 package ru.oop.dz.model;
 
+import ru.oop.dz.itf.Identifiable;
+import ru.oop.dz.itf.Validatable;
+import ru.oop.dz.util.IdGenerator;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Order {
+public class Order implements Identifiable, Validatable {
     private Long id;   // УНИКАЛЬНЫЙ НОМЕР ЗАКАЗА
     private int userId;   // КТО СДЕЛАЛ ЗАКАЗ
     private int slotId;   // ЧТО ЗАБРОНИРОВАНО
@@ -15,15 +19,16 @@ public class Order {
     public Order() {
     }
 
-    public Order(int userId, int slotId, LocalDateTime createdAt, int priceCents, OrderStatus status) {
+    public Order(int userId, int slotId, LocalDateTime createdAt, int priceCents) {
         this.userId = userId;
         this.slotId = slotId;
         this.createdAt = createdAt;
         this.priceCents = priceCents;
-        this.status = status;
+        this.status = OrderStatus.CREATED;
+        this.id = IdGenerator.nextId();
 
     }
-
+@Override
     public Long getId() {
         return id;
     }
@@ -71,7 +76,7 @@ public class Order {
     public void setStatus(OrderStatus status) {
         this.status = status;
     }
-
+@Override
     public List<String> validate() {
         List<String> errors = new ArrayList<>();
         if (userId <= 0) {

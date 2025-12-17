@@ -2,6 +2,7 @@ package ru.oop.dz.model;
 
 import ru.oop.dz.itf.Identifiable;
 import ru.oop.dz.itf.Validatable;
+import ru.oop.dz.util.IdGenerator;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -17,12 +18,12 @@ public class Slot implements Identifiable, Validatable {
     public Slot() {
     }
 
-    public Slot(LocalDateTime startAt, LocalDateTime endAt, int basePriceCents, SlotStatus status) {
+    public Slot(LocalDateTime startAt, LocalDateTime endAt, int basePriceCents) {
         this.startAt = startAt;   // Устанавливаем время начала
         this.endAt = endAt;   // Устанавливаем время окончания
         this.basePriceCents = basePriceCents;   // Устанавливаем цену
-        this.status = status;   // Устанавливаем статус
-
+        this.status = SlotStatus.AVAILABLE;// Устанавливаем статус
+        this.id = IdGenerator.nextId();
     }
 
     @Override

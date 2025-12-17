@@ -2,6 +2,8 @@ package ru.oop.dz.model;
 
 import ru.oop.dz.itf.Identifiable;
 import ru.oop.dz.itf.Validatable;
+import ru.oop.dz.util.IdGenerator;
+import ru.oop.dz.util.ValidationUtils;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoField;
@@ -25,6 +27,7 @@ public class User implements Identifiable, Validatable { // Имплементи
         this.fullName = fullName;
         this.createdAt = createdAt;
         this.promoCode = promoCode;
+        this.id = IdGenerator.nextId();
     }
 
     @Override
@@ -51,19 +54,33 @@ public class User implements Identifiable, Validatable { // Имплементи
     @Override
     public List<String> validate() {   // Реализация метода интерфейса Validatable
         List<String> errors = new ArrayList<>();
-        if (email == null || !email.contains("@")) {  //указываем что eMail пустой
-            errors.add("Некорректный заполненый Email");  //Реализация метода eMail
+
+        if (email == null || !ValidationUtils.containsEmail(email)) {
+            errors.add("Некорректный заполненный Email");
 
         }
-        if (fullName == null || fullName.length() < 5) {
-            errors.add("Некорректное имя");   //Реализация метода fullName
+        if (!ValidationUtils.lengthFullName(fullName)) {
+            errors.add("Некорректное имя");
         }
-        if (createdAt == null || createdAt.get(ChronoField.MILLI_OF_SECOND) > System.currentTimeMillis()) {
-            errors.add("Некорректное время создания");   //Реализация метода createdAt
+        if (createdAt == null || ValidationUtils.isValidCreatedAt(createdAt)) {
+            errors.add("Некорректное время создания");
+
         }
-        if (promoCode == null || promoCode.length() < 5) {
-            errors.add("Некорректный промокод");   //Реализация метода promoCode
+        if (promoCode == null || ValidationUtils.isValidPromoCode(promoCode)) {
+            errors.add("Некорректный промокод");
         }
+        //        if (email == null || !email.contains("@")) {  //указываем что eMail пустой
+//            errors.add("Некорректный заполненный Email");  //Реализация метода eMail
+
+//        if (fullName == null || fullName.length() < 3) {
+//            errors.add("Некорректное имя");   //Реализация метода fullName
+
+//        if (createdAt == null || createdAt.get(ChronoField.MILLI_OF_SECOND) > System.currentTimeMillis()) {
+//            errors.add("Некорректное время создания");   //Реализация метода createdAt
+
+//        if (promoCode == null || promoCode.length() < 5) {
+//            errors.add("Некорректный промокод");   //Реализация метода promoCode
+
         return errors;
 
     }
