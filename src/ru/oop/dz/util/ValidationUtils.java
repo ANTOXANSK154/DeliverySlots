@@ -1,8 +1,12 @@
 package ru.oop.dz.util;
 
+import ru.oop.dz.model.SlotStatus;
+
 import java.time.LocalDateTime;
 
 public class ValidationUtils {
+
+    // Class User
 
     public static boolean containsEmail(String email) {
         return email.contains("@") && email.contains(".");   // Проверяет: есть ли @ в email
@@ -26,6 +30,26 @@ public class ValidationUtils {
         return !trimmed.isEmpty() && length >= 5 && length <= 20;
         // Проверяет что длина промокода от 5 до 20 символов
 
+    }
+    // Class Slot
+
+    public static boolean isValidStartAt(LocalDateTime startAt) {
+        return startAt != null && startAt.isBefore(LocalDateTime.now());
+        // Проверяет что время создания слота корректно, не null и не в будущем
+    }
+
+    public static boolean isValidEndAt(LocalDateTime endAt) {
+        return endAt != null && endAt.isAfter(LocalDateTime.now());
+        // Проверяет что время окончания слота корректно, не null и не в прошлом
+    }
+
+    public static boolean validateBasePriceCents(int basePriceCents) {
+        return basePriceCents >= 0 && basePriceCents <= 1000000000;
+    }
+
+    public static boolean isValidStatus(SlotStatus status) {
+        return status != null;
+        // Статус слота не может быть нулевым
     }
 
 
@@ -71,7 +95,7 @@ public class ValidationUtils {
  4. Метод isValidPromoCode(String promoCode)
 
 // ЧТО ДЕЛАЕТ: Проверяет промокод (5-20 символов)
-// ПРИМЕР: "SALE123" → true, "NON" → false, " " → false, null → false
+// ПРИМЕР: "SALE123" → true, "NON" → false, "..." → false, null → false
 // ДЛЯ ЧЕГО: Чтобы промокоды были нормальной длины
 -------------------------------------------------------------------------------------
 */
